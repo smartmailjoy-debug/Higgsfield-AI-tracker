@@ -81,12 +81,19 @@ h1 .l{color:var(--lime)}
 .meta div{background:var(--card);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:112px}
 .meta strong{font-family:var(--grot);font-size:22px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
 .remline{margin-top:22px;padding:14px 16px;border-radius:12px;background:rgba(209,254,23,.08);border:1px solid rgba(209,254,23,.3)}
+.usedcorner{position:absolute;top:22px;right:24px;text-align:right;display:flex;flex-direction:column;gap:4px}
+.usedcorner b{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--t1)}
+.rembig{color:var(--lime)}
+.big-bar{height:10px;margin-top:24px}
+.usedby{margin-top:28px}
+.usedby+.seg{margin-top:10px;height:6px}
+@media (max-width:520px){.usedcorner{top:18px;right:18px}.usedcorner b{font-size:16px}}
 .remtop{display:flex;justify-content:space-between;align-items:center}
 .rembar{height:6px;background:var(--raised);border-radius:99px;overflow:hidden;margin-top:12px}
 .rembar i{display:block;height:100%;width:100%;background:var(--lime);border-radius:99px;box-shadow:0 0 8px rgba(209,254,23,.55)}
 .remv{color:var(--lime);font-weight:700;font-size:28px;letter-spacing:-.03em}
 .meta .rem{grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px}
-.meta .rem strong{color:var(--lime)}
+.meta .rem strong{color:var(--t1)}
 .meta strong.n{font-family:var(--mono);font-size:30px;letter-spacing:-.03em}
 
 /* SECTION */
@@ -179,20 +186,21 @@ footer{padding:40px 0 56px;color:var(--t3);font-size:12.5px;border-top:1px solid
 
     <div class="herogrid">
       <div class="card total">
-        <div class="lbl">Total credits used — all series</div>
-        <div class="big"><span data-count="TOTAL">0</span><span class="u">credits</span></div>
+        <div class="usedcorner"><span class="lbl">Total used</span><b class="mono"><span data-count="TOTAL">0</span></b></div>
+        <div class="lbl"><span class="dot pulse" style="display:inline-block;color:var(--lime);background:var(--lime);margin-right:8px;vertical-align:middle"></span>Remaining credits</div>
+        <div class="big rembig"><span id="remv">4,730</span><span class="u">credits left</span></div>
+        <div class="rembar big-bar"><i id="rembar"></i></div>
+        <div class="row" style="margin-top:10px"><span id="remof"></span><b id="rempct"></b></div>
+        <div class="usedby"><span class="lbl">Used by series</span></div>
         <div class="seg" id="seg"></div>
         <div class="legend" id="legend"></div>
-        <div class="remline"><div class="remtop"><span class="lbl">Remaining credits</span><span class="remv mono" id="remv">4,730</span></div>
-          <div class="rembar"><i id="rembar"></i></div>
-          <div class="row" style="margin-top:8px"><span id="remof"></span><b id="rempct"></b></div></div>
       </div>
       <div class="meta">
         <div><span class="lbl">Series</span><strong class="n" data-count="COUNT">0</strong></div>
         <div><span class="lbl">Ongoing</span><strong class="n" data-count="LIVE">0</strong></div>
         <div><span class="lbl">Biggest burn</span><strong id="top"></strong></div>
         <div><span class="lbl">Main model</span><strong>Seedance 2.5</strong></div>
-        <div class="rem"><span class="lbl">Remaining credits</span><strong class="n" data-count="REMAINING">0</strong></div>
+        <div class="rem"><span class="lbl">Starting balance</span><strong class="n" data-count="START">0</strong></div>
       </div>
     </div>
   </header>
@@ -240,7 +248,7 @@ const REMAINING = 4730;
 const fmt = n => n.toLocaleString('en-IN');
 const total = SERIES.reduce((a,s)=>a+s.credits,0);
 const shades = ['#d1fe17','#f7f7f8','#18dcff','#fe1749','#a8a8a8'];
-const counts = { TOTAL:total, COUNT:SERIES.length, LIVE:SERIES.filter(s=>s.status==='live').length, REMAINING };
+const counts = { TOTAL:total, COUNT:SERIES.length, LIVE:SERIES.filter(s=>s.status==='live').length, REMAINING, START: total+REMAINING };
 const pct = c => (c/total*100);
 const topS = [...SERIES].sort((a,b)=>b.credits-a.credits)[0];
 
