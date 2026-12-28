@@ -177,7 +177,7 @@ footer{padding:40px 0 56px;color:var(--t3);font-size:12.5px;border-top:1px solid
       </div>
       <div class="navr">
         <span class="chip ghost mono" id="today"></span>
-        <span class="chip ghost mono" id="remchip" style="color:var(--lime);display:inline-flex">4,730 left</span>
+        <span class="chip ghost mono" id="remchip" style="color:var(--lime);display:inline-flex">1,970 left</span>
         <span class="chip lime"><span class="dot pulse" style="background:#000"></span>LIVE</span>
       </div>
     </div>
@@ -191,7 +191,7 @@ footer{padding:40px 0 56px;color:var(--t3);font-size:12.5px;border-top:1px solid
       <div class="card total">
         <div class="usedcorner"><span class="lbl">Total used</span><b class="mono"><span data-count="TOTAL">0</span></b></div>
         <div class="lbl"><span class="dot pulse" style="display:inline-block;color:var(--lime);background:var(--lime);margin-right:8px;vertical-align:middle"></span>Remaining credits</div>
-        <div class="big rembig"><span id="remv">4,730</span><span class="u">credits left</span></div>
+        <div class="big rembig"><span id="remv">1,970</span><span class="u">credits left</span></div>
         <div class="rembar big-bar"><i id="rembar"></i></div>
         <div class="row" style="margin-top:10px"><span id="remof"></span><b id="rempct"></b></div>
         <div class="usedby"><span class="lbl">Used by series</span></div>
@@ -233,7 +233,7 @@ footer{padding:40px 0 56px;color:var(--t3);font-size:12.5px;border-top:1px solid
   <footer>
     <div class="fin">
       <span>© <span id="yr"></span> Bhram Studios Higgsfield Tracker</span>
-      <span class="mono">Last updated: 27 Dec 2026</span>
+      <span class="mono">Last updated: 28 Dec 2026</span>
     </div>
   </footer>
 </div>
@@ -243,9 +243,9 @@ footer{padding:40px 0 56px;color:var(--t3);font-size:12.5px;border-top:1px solid
 const SERIES = [
   { name:"Contract Dulhania",       credits:8640, model:"Seedance 2.5 · 1080p", status:"done", runtime:"≈ 8 min" },
   { name:"Billionaire Delivery Girl", credits:5930, model:"—",                   status:"done", runtime:"≈ 7 min" },
-  { name:"Dhokhebaaz Behen",        credits:3340, model:"—",                   status:"done", runtime:"≈ 6 min" }
+  { name:"Dhokhebaaz Behen",        credits:6000, model:"—",                   status:"done", approx:true, runtime:"≈ 6 min" }
 ];
-const REMAINING = 4730;
+const REMAINING = 1970;
 /* ====================================== */
 
 const fmt = n => n.toLocaleString('en-IN');
